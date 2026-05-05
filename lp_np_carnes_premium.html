@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NP Carnes Premium — Distribuição de Carnes em Pernambuco</title>
+<meta name="description" content="Distribuição de carnes premium para hamburguerias, redes e restaurantes em Pernambuco. Preço de distribuidor, entrega programada, nota fiscal garantida.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--red:#C0392B;--red2:#96251d;--black:#0f0f0f;--offwhite:#F5F2ED;--muted:#555;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:var(--offwhite);color:var(--black);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(8px);padding:12px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo img{height:38px;filter:brightness(0) invert(1);}
+.nav-logo span{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;letter-spacing:1px;}
+.nav-btn{background:var(--red);color:#fff;border:none;padding:10px 24px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;border-radius:2px;cursor:pointer;letter-spacing:.4px;transition:background .2s;}
+.nav-btn:hover{background:var(--red2);}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--black);overflow:hidden;padding-top:64px;}
+.hero-bg{position:absolute;inset:0;background-image:url('foto-ermeson.png');background-position:center top;background-size:cover;opacity:.35;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(10,10,10,.96) 45%,rgba(10,10,10,.5) 100%);}
+.hero-inner{position:relative;z-index:2;padding:60px 48px;max-width:640px;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(192,57,43,.2);border:1px solid rgba(192,57,43,.45);color:#f0a099;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:6px 14px;border-radius:2px;margin-bottom:28px;}
+.hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7vw,88px);color:#fff;line-height:.95;letter-spacing:1px;margin-bottom:24px;}
+.hero h1 em{color:var(--red);font-style:normal;display:block;}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.85);line-height:1.65;margin-bottom:36px;max-width:480px;}
+.hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.btn-primary{background:var(--red);color:#fff;border:none;padding:16px 32px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;border-radius:2px;cursor:pointer;letter-spacing:.5px;transition:background .2s;text-transform:uppercase;}
+.btn-primary:hover{background:var(--red2);}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:15px 28px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;border-radius:2px;cursor:pointer;transition:all .2s;}
+.btn-ghost:hover{border-color:#fff;}
+.hero-stats{position:absolute;right:48px;bottom:48px;z-index:2;display:flex;flex-direction:column;gap:12px;}
+.hero-stat{background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:14px 20px;text-align:center;}
+.hero-stat strong{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;display:block;line-height:1;}
+.hero-stat span{font-size:11px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:1.5px;}
+
+/* STRIP */
+.strip{background:var(--red);padding:0 40px;display:flex;justify-content:center;gap:0;flex-wrap:wrap;}
+.strip-item{color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;padding:14px 24px;border-right:1px solid rgba(255,255,255,.25);}
+.strip-item:last-child{border-right:none;}
+.strip-item svg{width:14px;height:14px;flex-shrink:0;}
+
+/* SEÇÃO CLARA */
+.sec{padding:80px 48px;background:var(--offwhite);}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+.sec h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,56px);line-height:1.05;margin-bottom:12px;color:var(--black);}
+.sec-lead{font-size:16px;color:#444;line-height:1.65;margin-bottom:48px;max-width:520px;}
+
+/* CARDS DIFERENCIAIS */
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:rgba(0,0,0,.1);}
+.dcard{background:#fff;padding:32px 28px;transition:transform .25s;}
+.dcard:hover{transform:translateY(-4px);}
+.dcard-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:rgba(192,57,43,.15);line-height:1;margin-bottom:4px;}
+.dcard h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--black);}
+.dcard p{font-size:14px;color:#555;line-height:1.65;}
+.dcard-icon{width:40px;height:40px;background:#fef0ee;border-radius:3px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.dcard-icon svg{width:20px;height:20px;}
+
+/* QUEM SOMOS */
+.quem{background:var(--black);display:grid;grid-template-columns:1fr 1fr;min-height:560px;}
+.quem-img{position:relative;overflow:hidden;}
+.quem-img img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+.quem-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 70%,var(--black));}
+.quem-content{padding:72px 56px;display:flex;flex-direction:column;justify-content:center;}
+.quem-content .sec-label{color:var(--red);}
+.quem-content h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,52px);color:#fff;margin-bottom:20px;line-height:1.05;}
+.quem-content p{font-size:15px;color:rgba(255,255,255,.8);line-height:1.75;margin-bottom:14px;}
+.quem-missao{margin-top:28px;border-left:3px solid var(--red);padding-left:20px;}
+.quem-missao p{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:600;color:#fff;line-height:1.4;letter-spacing:.3px;}
+.quem-nums{display:flex;gap:32px;margin-top:36px;}
+.qn strong{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--red);display:block;line-height:1;}
+.qn span{font-size:12px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1.5px;}
+
+/* COMO FUNCIONA */
+.sec-steps{padding:80px 48px;background:#fff;}
+.sec-steps .sec-lead{color:#444;}
+.steps-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid rgba(0,0,0,.08);}
+.step{padding:36px 28px;border-right:1px solid rgba(0,0,0,.08);background:#fff;position:relative;overflow:hidden;}
+.step:last-child{border-right:none;}
+.step::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.step:hover::before{transform:scaleX(1);}
+.step-n{font-family:'Bebas Neue',sans-serif;font-size:56px;color:rgba(0,0,0,.07);line-height:1;margin-bottom:8px;}
+.step h3{font-size:15px;font-weight:700;color:var(--black);margin-bottom:10px;}
+.step p{font-size:13px;color:#555;line-height:1.65;}
+
+/* FORMULÁRIO */
+.form-outer{background:var(--black);padding:80px 48px;}
+.form-outer .sec-label{color:var(--red);}
+.form-outer h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,56px);color:#fff;margin-bottom:8px;}
+.form-outer .sec-lead{color:rgba(255,255,255,.7);margin-bottom:40px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;}
+.form-full{grid-column:1/-1;}
+input,select,textarea{width:100%;padding:13px 16px;border:1px solid rgba(255,255,255,.18);border-radius:2px;font-family:'Barlow',sans-serif;font-size:14px;color:#fff;background:rgba(255,255,255,.08);outline:none;transition:border .2s;}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.45);}
+select{color:rgba(255,255,255,.7);}
+select option{background:#1a1a1a;color:#fff;}
+input:focus,select:focus,textarea:focus{border-color:var(--red);}
+textarea{resize:none;height:90px;}
+.form-submit{grid-column:1/-1;background:#25D366;color:#fff;border:none;padding:16px;font-family:'Barlow',sans-serif;font-size:15px;font-weight:700;border-radius:2px;cursor:pointer;letter-spacing:.4px;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:10px;text-transform:uppercase;}
+.form-submit:hover{background:#1ebe5d;}
+.form-submit svg{width:20px;height:20px;}
+.form-note{grid-column:1/-1;font-size:12px;color:rgba(255,255,255,.4);text-align:center;}
+
+/* FOOTER */
+footer{background:#080808;padding:28px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,.06);}
+.footer-logo{height:32px;filter:brightness(0) invert(1);opacity:.5;}
+footer p{font-size:12px;color:rgba(255,255,255,.35);}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+  nav{padding:12px 20px;}
+  .hero-inner{padding:40px 24px;}
+  .hero-stats{right:20px;bottom:24px;}
+  .hero-stat{padding:10px 14px;}
+  .hero-stat strong{font-size:24px;}
+  .strip{padding:0 16px;}
+  .strip-item{padding:12px 14px;font-size:12px;}
+  .sec,.sec-steps,.form-outer{padding:56px 24px;}
+  .quem{grid-template-columns:1fr;}
+  .quem-img{height:320px;}
+  .quem-img::after{background:linear-gradient(to bottom,transparent 60%,var(--black));}
+  .quem-content{padding:40px 24px;}
+  .quem-nums{gap:20px;}
+  footer{padding:24px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="logo-np-carnes.png" alt="NP Carnes" onerror="this.style.display='none'">
+    <span>NP Carnes Premium</span>
+  </div>
+  <button class="nav-btn" onclick="abrirWpp('Olá! Vim pelo site e quero solicitar um orçamento.')">Solicitar orçamento</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><span></span>Distribuição de carnes — Pernambuco</div>
+    <h1>Da nossa<br>fábrica<br><em>pro seu negócio.</em></h1>
+    <p class="hero-sub">Cortes premium com preço de distribuidor direto. Entrega programada em todo Pernambuco para hamburguerias, redes e restaurantes.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('orcamento').scrollIntoView({behavior:'smooth'})">Quero meu orçamento</button>
+      <button class="btn-ghost" onclick="document.getElementById('quem').scrollIntoView({behavior:'smooth'})">Conhecer a NP Carnes</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>PE</strong><span>Cobertura</span></div>
+    <div class="hero-stat"><strong>24h</strong><span>Resposta</span></div>
+    <div class="hero-stat"><strong>100%</strong><span>Com NF</span></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Produção própria</div>
+  <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Entrega em todo PE</div>
+  <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Controle higiênico rigoroso</div>
+  <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Nota fiscal garantida</div>
+  <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Distribuição ágil</div>
+</div>
+
+<!-- DIFERENCIAIS -->
+<section class="sec fade-in">
+  <div class="sec-label">Por que a NP Carnes</div>
+  <h2>O fornecedor que faz<br>seu hambúrguer vender mais</h2>
+  <p class="sec-lead">Preço justo, padrão de qualidade e parceria de verdade — para hamburguerias artesanais, redes e restaurantes em Pernambuco.</p>
+  <div class="grid4">
+    <div class="dcard fade-in">
+      <div class="dcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+      <div class="dcard-num">01</div>
+      <h3>Preço de distribuidor</h3>
+      <p>Sem intermediários. Você compra direto da fábrica e economiza em cada pedido.</p>
+    </div>
+    <div class="dcard fade-in">
+      <div class="dcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <div class="dcard-num">02</div>
+      <h3>Entrega programada</h3>
+      <p>Defina sua frequência. A carne chega no prazo certo, sempre que você precisar.</p>
+    </div>
+    <div class="dcard fade-in">
+      <div class="dcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div>
+      <div class="dcard-num">03</div>
+      <h3>Padrão e rastreabilidade</h3>
+      <p>Cadeia fria monitorada do corte à entrega. Produto seguro e com nota fiscal.</p>
+    </div>
+    <div class="dcard fade-in">
+      <div class="dcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+      <div class="dcard-num">04</div>
+      <h3>Atendimento dedicado</h3>
+      <p>Um consultor que conhece seu perfil e te ajuda a comprar melhor toda semana.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM SOMOS -->
+<section class="quem fade-in" id="quem">
+  <div class="quem-img">
+    <img src="foto-ermeson.png" alt="Ermeson — Proprietário NP Carnes">
+  </div>
+  <div class="quem-content">
+    <div class="sec-label">Quem está por trás</div>
+    <h2>Ermeson,<br>proprietário</h2>
+    <p>Nascemos em Pernambuco com um propósito claro: levar carne de qualidade para quem vende o melhor hambúrguer da cidade — com o preço que faz o negócio girar.</p>
+    <p>Produção própria, controle total do processo e distribuição direta. Do blend ao corte especial, a NP Carnes garante padrão em cada entrega.</p>
+    <div class="quem-missao">
+      <p>"Entregar qualidade, segurança e confiança em cada corte."</p>
+    </div>
+    <div class="quem-nums">
+      <div class="qn"><strong>PE</strong><span>Cobertura</span></div>
+      <div class="qn"><strong>24h</strong><span>Resposta</span></div>
+      <div class="qn"><strong>100%</strong><span>Com NF</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="sec-steps fade-in">
+  <div class="sec-label">Como funciona</div>
+  <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,56px);line-height:1.05;margin-bottom:12px;color:var(--black);">Do pedido à entrega,<br>simples assim</h2>
+  <p class="sec-lead">Processo direto, sem burocracia. Em poucos passos sua hamburgueria tem o fornecedor que ela merece.</p>
+  <div class="steps-wrap">
+    <div class="step"><div class="step-n">01</div><h3>Solicite o orçamento</h3><p>Preencha o formulário com os cortes e volumes que você precisa.</p></div>
+    <div class="step"><div class="step-n">02</div><h3>Receba a proposta</h3><p>Nosso consultor entra em contato em até 24h com os melhores preços.</p></div>
+    <div class="step"><div class="step-n">03</div><h3>Confirme o pedido</h3><p>Aprove e defina a data de entrega ideal para o seu negócio.</p></div>
+    <div class="step"><div class="step-n">04</div><h3>Receba e venda mais</h3><p>Carne premium na sua porta, no prazo e no preço combinado.</p></div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO -->
+<section class="form-outer fade-in" id="orcamento">
+  <div class="sec-label">Orçamento sem compromisso</div>
+  <h2>Solicite sua proposta</h2>
+  <p class="sec-lead">Preencha abaixo e fale direto com a NP Carnes pelo WhatsApp.</p>
+  <div class="form-grid">
+    <input type="text" id="nome" placeholder="Seu nome">
+    <input type="text" id="wpp" placeholder="Seu WhatsApp">
+    <input type="text" id="estab" placeholder="Nome do estabelecimento" class="form-full">
+    <select id="tipo">
+      <option value="" disabled selected>Tipo de negócio</option>
+      <option>Hamburgueria artesanal</option>
+      <option>Rede / franquia</option>
+      <option>Restaurante</option>
+      <option>Lanchonete</option>
+      <option>Outro</option>
+    </select>
+    <select id="volume">
+      <option value="" disabled selected>Volume estimado</option>
+      <option>Até 50 kg/mês</option>
+      <option>50 a 150 kg/mês</option>
+      <option>150 a 300 kg/mês</option>
+      <option>Acima de 300 kg/mês</option>
+    </select>
+    <textarea id="cortes" placeholder="Cortes de interesse — opcional" class="form-full"></textarea>
+    <button class="form-submit" onclick="enviarWpp()">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Falar com a NP Carnes no WhatsApp
+    </button>
+    <p class="form-note">Retorno em até 24 horas úteis. Sem spam, sem compromisso.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img class="footer-logo" src="logo-np-carnes.png" alt="NP Carnes Premium" onerror="this.style.display='none'">
+  <p>© 2025 NP Carnes Premium — Pernambuco</p>
+</footer>
+
+<script>
+const WPP='5587991041686';
+function abrirWpp(msg){window.open('https://wa.me/'+WPP+'?text='+encodeURIComponent(msg),'_blank');}
+function enviarWpp(){
+  const nome=document.getElementById('nome').value.trim();
+  const wpp=document.getElementById('wpp').value.trim();
+  const estab=document.getElementById('estab').value.trim();
+  const tipo=document.getElementById('tipo').value;
+  const volume=document.getElementById('volume').value;
+  const cortes=document.getElementById('cortes').value.trim();
+  if(!nome||!wpp){alert('Preencha pelo menos seu nome e WhatsApp.');return;}
+  let msg='Olá, NP Carnes! Vim pelo site e quero solicitar um orçamento.\n\n';
+  msg+='*Nome:* '+nome+'\n*WhatsApp:* '+wpp+'\n';
+  if(estab) msg+='*Estabelecimento:* '+estab+'\n';
+  if(tipo) msg+='*Tipo de negócio:* '+tipo+'\n';
+  if(volume) msg+='*Volume estimado:* '+volume+'\n';
+  if(cortes) msg+='*Cortes de interesse:* '+cortes+'\n';
+  abrirWpp(msg);
+}
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
